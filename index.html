@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>$BALL — Pumpball · One pot a day. One winner. Every midnight.</title>
-<meta name="description" content="$BALL Pumpball — a daily on-chain lottery. One pot. One winner. Every midnight. Pay 0.05 SOL, hold $BALL, win the pot." />
+<title>$PBALL — Pumpball · One pot a day. One winner. Every midnight.</title>
+<meta name="description" content="$PBALL Pumpball — a daily on-chain lottery. One pot. One winner. Every midnight. Hold $PBALL, win the pot in SOL." />
 <link rel="icon" type="image/png" href="logo.png" />
 <link rel="apple-touch-icon" href="logo.png" />
 <style>
@@ -16,10 +16,10 @@
     --ink-soft: #4a4a4a;
     --muted: #8a8475;
     --line: #d9d1bc;
-    --red: #d63030;
-    --red-dark: #a82323;
-    --red-deep: #8a1a1a;
-    --green: #2f7a3d;
+    --red: #2ea043;
+    --red-dark: #228636;
+    --red-deep: #145c24;
+    --green: #2ea043;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
@@ -100,9 +100,9 @@
   .ball {
     width: 280px; height: 280px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ff5a5a 0%, var(--red) 30%, var(--red-dark) 60%, var(--red-deep) 90%);
+    background: radial-gradient(circle at 35% 30%, #5ddc78 0%, var(--red) 30%, var(--red-dark) 60%, var(--red-deep) 90%);
     box-shadow:
-      0 30px 60px rgba(214, 48, 48, 0.35),
+      0 30px 60px rgba(46, 160, 67, 0.35),
       inset -20px -30px 60px rgba(0, 0, 0, 0.35),
       inset 20px 20px 40px rgba(255, 255, 255, 0.12);
     display: flex; align-items: center; justify-content: center;
@@ -351,8 +351,8 @@
 <nav class="top">
   <div class="inner">
     <div class="brand">
-      <img src="logo.png" alt="$BALL Pumpball" />
-      <span>$BALL <span class="tag">/ pumpball</span></span>
+      <img src="logo.png" alt="$PBALL Pumpball" />
+      <span>$PBALL <span class="tag">/ pumpball</span></span>
     </div>
     <div class="links">
       <a href="#how-to-play">How to play</a>
@@ -360,7 +360,7 @@
       <a href="#verify">Verify Draw</a>
       <a href="#fair">Why fair</a>
     </div>
-    <a class="cta" href="https://pump.fun/" target="_blank" rel="noopener">Buy $BALL</a>
+    <a class="cta" href="https://pump.fun/" target="_blank" rel="noopener">Buy $PBALL</a>
   </div>
 </nav>
 
@@ -387,7 +387,7 @@
     <div class="countdown" id="countdown">21<span class="colon">:</span>58<span class="colon">:</span>27</div>
 
     <div class="actions">
-      <a class="btn-primary" href="https://pump.fun/" target="_blank" rel="noopener">Get $BALL</a>
+      <a class="btn-primary" href="https://pump.fun/" target="_blank" rel="noopener">Get $PBALL</a>
       <a class="btn-ghost" href="#how-to-play">How it Works</a>
     </div>
   </div>
@@ -398,12 +398,12 @@
   <div class="container">
     <div class="three-cols">
       <div>
-        <h3>Hold $BALL</h3>
-        <p>Every $BALL holder is auto-entered into the daily draw. No tickets, no forms. The bag is the ticket.</p>
+        <h3>Hold $PBALL</h3>
+        <p>Every $PBALL holder is auto-entered into the daily draw. No tickets, no forms. The bag is the ticket.</p>
       </div>
       <div>
         <h3>More tokens, more entries</h3>
-        <p>Your weighted entries scale linearly with your $BALL balance at snapshot. Bigger bag = better odds.</p>
+        <p>Your weighted entries scale linearly with your $PBALL balance at snapshot. Bigger bag = better odds.</p>
       </div>
       <div>
         <h3>Drawn at midnight ET</h3>
@@ -420,11 +420,11 @@
     <div class="stats-grid">
       <!-- Burn Card -->
       <div class="card burn-card">
-        <div class="label">$BALL Burned This Cycle</div>
+        <div class="label">$PBALL Burned This Cycle</div>
         <div class="big" id="burnNum">1,998</div>
         <div class="red-strip">
           <div class="l">Total Burned Volume</div>
-          <div class="v" id="totalBurn">19,980,433.55 $BALL</div>
+          <div class="v" id="totalBurn">19,980,433.55 $PBALL</div>
         </div>
       </div>
       <!-- Winners Card -->
@@ -462,12 +462,12 @@
     <h2>How to play</h2>
     <div class="how-grid">
       <div class="how-card">
-        <h3>1. Get $BALL</h3>
-        <p>Buy $BALL on pump.fun and hold it in any Solana wallet. No KYC, no whitelist, no ticket purchase needed.</p>
+        <h3>1. Get $PBALL</h3>
+        <p>Buy $PBALL on pump.fun and hold it in any Solana wallet. No KYC, no whitelist, no ticket purchase needed.</p>
       </div>
       <div class="how-card">
         <h3>2. Wait for midnight ET</h3>
-        <p>At 00:00 ET, the contract snapshots every wallet holding $BALL and weights entries by balance.</p>
+        <p>At 00:00 ET, the contract snapshots every wallet holding $PBALL and weights entries by balance.</p>
       </div>
       <div class="how-card">
         <h3>3. Get paid automatically</h3>
@@ -508,8 +508,8 @@
     </div>
 
     <div class="faq">
-      <div class="q"><span class="check">✓</span><span class="t">Holding more $BALL increases your odds, but never makes you the guaranteed winner. The weighting is purely probabilistic.</span></div>
-      <div class="q"><span class="check">✓</span><span class="t">Transferring $BALL after the snapshot does not change your entries for that cycle.</span></div>
+      <div class="q"><span class="check">✓</span><span class="t">Holding more $PBALL increases your odds, but never makes you the guaranteed winner. The weighting is purely probabilistic.</span></div>
+      <div class="q"><span class="check">✓</span><span class="t">Transferring $PBALL after the snapshot does not change your entries for that cycle.</span></div>
       <div class="q"><span class="check">✓</span><span class="t">CEX and LP wallets are excluded from the draw — pot stays with real holders.</span></div>
       <div class="q"><span class="check">✓</span><span class="t">A small % of every buy is burned. The pot grows as the supply shrinks.</span></div>
       <div class="q"><span class="check">✓</span><span class="t">If the contract receives no buys for a full cycle, the pot rolls over to the next midnight.</span></div>
@@ -539,8 +539,8 @@
 <footer>
   <div class="container grid">
     <div class="brand-col">
-      <div class="b"><img src="logo.png" alt="" /> $BALL · Pumpball</div>
-      <p>One pot a day. One winner. Every midnight. A daily on-chain lottery for $BALL holders, settled in SOL.</p>
+      <div class="b"><img src="logo.png" alt="" /> $PBALL · Pumpball</div>
+      <p>One pot a day. One winner. Every midnight. A daily on-chain lottery for $PBALL holders, settled in SOL.</p>
     </div>
     <div>
       <h5>Pumpball</h5>
@@ -567,7 +567,7 @@
       </ul>
     </div>
   </div>
-  <div class="container bot">© 2026 $BALL · Pumpball. On-chain on Solana.</div>
+  <div class="container bot">© 2026 $PBALL · Pumpball. On-chain on Solana.</div>
 </footer>
 
 <script>

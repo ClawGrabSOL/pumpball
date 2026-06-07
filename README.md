@@ -1,10 +1,10 @@
-# $BALL — Pumpball
+# $PBALL — Pumpball
 
 **One pot a day. One winner. Every midnight.**
 
-A daily on-chain lottery for $BALL holders, settled in SOL.
+A daily on-chain lottery for $PBALL holders, settled in SOL.
 
-- 🎱 Hold $BALL — every wallet is auto-entered
+- 🎱 Hold $PBALL — every wallet is auto-entered
 - ⏰ Snapshot + draw at 00:00 ET, every day
 - 🪙 Pot paid in SOL on-chain, same block
 - 🔥 Buys burn supply, pot grows as float shrinks
