@@ -213,6 +213,10 @@
   .winner-row .amt { color: var(--red); font-weight: 800; font-family: "Times New Roman", Georgia, serif; }
   .winners-card .footer-link { display: block; text-align: center; margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
   .winners-card .footer-link:hover { color: var(--red); }
+  .empty-winners { text-align: center; padding: 24px 12px 6px; }
+  .empty-winners .empty-emoji { font-size: 38px; margin-bottom: 8px; }
+  .empty-winners .empty-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+  .empty-winners .empty-sub { font-size: 12px; color: var(--muted); line-height: 1.5; max-width: 240px; margin: 0 auto; }
 
   /* HOW TO PLAY */
   .how { padding: 60px 0 40px; }
@@ -259,6 +263,7 @@
   }
   .verify-card .head { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 8px; text-transform: uppercase; }
   .verify-card .head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .verify-card .head .dot.pending { background: transparent; border: 1.5px solid var(--muted); }
   .verify-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
   .verify-card p { font-size: 12px; color: var(--ink-soft); line-height: 1.55; font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; word-break: break-all; }
 
@@ -421,36 +426,20 @@
       <!-- Burn Card -->
       <div class="card burn-card">
         <div class="label">$PBALL Burned This Cycle</div>
-        <div class="big" id="burnNum">1,998</div>
+        <div class="big" id="burnNum">—</div>
         <div class="red-strip">
           <div class="l">Total Burned Volume</div>
-          <div class="v" id="totalBurn">19,980,433.55 $PBALL</div>
+          <div class="v" id="totalBurn">Tracking starts at first cycle</div>
         </div>
       </div>
       <!-- Winners Card -->
       <div class="card winners-card" id="winners">
-        <h3>Last 5 Winners</h3>
-        <div class="winner-row">
-          <div class="who">8nY7…Q3xK<span class="meta">Cycle #112 · 4h ago</span></div>
-          <div class="amt">14.82 SOL</div>
+        <h3>Last Winners</h3>
+        <div class="empty-winners">
+          <div class="empty-emoji">🎁</div>
+          <div class="empty-title">No winners yet</div>
+          <div class="empty-sub">First draw fires at midnight ET. Be early — be the first wallet on the board.</div>
         </div>
-        <div class="winner-row">
-          <div class="who">2zP…F19s<span class="meta">Cycle #111 · 1d ago</span></div>
-          <div class="amt">11.55 SOL</div>
-        </div>
-        <div class="winner-row">
-          <div class="who">DnK…7bX2<span class="meta">Cycle #110 · 2d ago</span></div>
-          <div class="amt">9.41 SOL</div>
-        </div>
-        <div class="winner-row">
-          <div class="who">7Mq…Aa1z<span class="meta">Cycle #109 · 3d ago</span></div>
-          <div class="amt">16.07 SOL</div>
-        </div>
-        <div class="winner-row">
-          <div class="who">Vc4…99Yp<span class="meta">Cycle #108 · 4d ago</span></div>
-          <div class="amt">8.20 SOL</div>
-        </div>
-        <a class="footer-link" href="#">View All Winners →</a>
       </div>
     </div>
   </div>
@@ -486,24 +475,24 @@
 
     <div class="verify-grid">
       <div class="verify-card">
-        <div class="head"><span class="dot"></span> SNAPSHOT BLOCK</div>
-        <h4>Block #321,884,103</h4>
-        <p>5b…23 · 2026-06-06 00:00:00 ET</p>
+        <div class="head"><span class="dot pending"></span> SNAPSHOT BLOCK</div>
+        <h4>Awaiting first cycle</h4>
+        <p>Snapshot fires at the next midnight ET. Block height will appear here.</p>
       </div>
       <div class="verify-card">
         <div class="head"><span class="dot"></span> RNG SEED</div>
         <h4>Switchboard VRF</h4>
-        <p>0x84a1b3f9c7d2e5d6f1a8b6c0e2d4f9a3c5</p>
+        <p>Provably-random seed published on-chain for every draw.</p>
       </div>
       <div class="verify-card">
-        <div class="head"><span class="dot"></span> WINNING WALLET</div>
-        <h4>8nY7…Q3xK</h4>
-        <p>weighted entries: 4,219 of 1,201,438</p>
+        <div class="head"><span class="dot pending"></span> WINNING WALLET</div>
+        <h4>TBD</h4>
+        <p>The first winner's address will appear here after cycle #1.</p>
       </div>
       <div class="verify-card">
-        <div class="head"><span class="dot"></span> PAYOUT TX</div>
-        <h4>14.82 SOL</h4>
-        <p>4kJ7n9P…Q2xR · verified ✓</p>
+        <div class="head"><span class="dot pending"></span> PAYOUT TX</div>
+        <h4>TBD</h4>
+        <p>Each payout's Solana tx hash will be linked here.</p>
       </div>
     </div>
 
