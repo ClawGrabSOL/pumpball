@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$BALL — Pumpball · One pot a day. One winner. Every midnight.</title>
+<meta name="description" content="$BALL Pumpball — a daily on-chain lottery. One pot. One winner. Every midnight. Pay 0.05 SOL, hold $BALL, win the pot." />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
+<style>
+  :root {
+    --bg: #f5efe2;
+    --bg-2: #efe8d7;
+    --paper: #faf5e8;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --muted: #8a8475;
+    --line: #d9d1bc;
+    --red: #d63030;
+    --red-dark: #a82323;
+    --red-deep: #8a1a1a;
+    --green: #2f7a3d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Times New Roman", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; }
+  .serif { font-family: "Times New Roman", Georgia, serif; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  img { display: block; max-width: 100%; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav.top {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 0;
+    border-bottom: 1px solid #000;
+  }
+  nav.top .inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  nav.top .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; letter-spacing: 0.02em; }
+  nav.top .brand img { width: 26px; height: 26px; object-fit: contain; border-radius: 50%; }
+  nav.top .brand .tag { font-weight: 500; font-size: 11px; color: #aaa; margin-left: 6px; }
+  nav.top .links { display: flex; gap: 22px; font-size: 12px; font-weight: 600; color: #cfcfcf; }
+  nav.top .links a:hover { color: #fff; }
+  nav.top .cta {
+    background: var(--red); color: #fff;
+    padding: 8px 14px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.05em;
+    border-radius: 6px;
+  }
+  nav.top .cta:hover { background: var(--red-dark); }
+
+  /* HERO */
+  .hero { padding: 80px 0 60px; text-align: center; }
+  .hero .crumbs {
+    display: flex; justify-content: center; gap: 28px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .hero .crumbs span { position: relative; }
+  .hero .crumbs span:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -16px; top: 50%;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--muted);
+    transform: translateY(-50%);
+  }
+  .hero h1.serif {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .hero h1 .red { color: var(--red); font-style: italic; }
+  .hero .sub-h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700; color: var(--red); font-style: italic;
+    letter-spacing: -0.01em; line-height: 1.05;
+    font-family: "Times New Roman", Georgia, serif;
+    margin-bottom: 50px;
+  }
+
+  /* BALL */
+  .ball-wrap { display: flex; justify-content: center; margin: 30px 0 20px; }
+  .ball {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff5a5a 0%, var(--red) 30%, var(--red-dark) 60%, var(--red-deep) 90%);
+    box-shadow:
+      0 30px 60px rgba(214, 48, 48, 0.35),
+      inset -20px -30px 60px rgba(0, 0, 0, 0.35),
+      inset 20px 20px 40px rgba(255, 255, 255, 0.12);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    color: #fff;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  .ball::before {
+    content: "";
+    position: absolute;
+    top: 24px; left: 50px;
+    width: 60px; height: 30px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .ball .prize { font-family: "Times New Roman", Georgia, serif; font-size: 56px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+  .ball .unit { font-size: 14px; opacity: 0.85; font-weight: 600; letter-spacing: 0.05em; }
+  .ball .label { font-size: 10px; font-weight: 900; letter-spacing: 0.2em; opacity: 0.75; margin-top: 6px; text-transform: uppercase; }
+
+  /* COUNTDOWN */
+  .countdown {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-align: center;
+    margin: 30px 0 24px;
+  }
+  .countdown .colon { color: var(--muted); margin: 0 6px; }
+
+  .hero .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .btn-primary {
+    background: var(--red); color: #fff;
+    padding: 11px 26px;
+    border-radius: 24px;
+    font-weight: 800; font-size: 13px; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-weight: 800; font-size: 13px; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+  /* THREE COLUMNS */
+  .three-cols {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding: 60px 0;
+    text-align: center;
+  }
+  .three-cols h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .three-cols p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* BURN + WINNERS */
+  .stats-block { padding: 50px 0 30px; }
+  .stats-block h2 { text-align: center; font-family: "Times New Roman", Georgia, serif; font-size: clamp(28px, 4vw, 38px); margin-bottom: 26px; font-weight: 700; }
+  .stats-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .burn-card .label { font-size: 11px; font-weight: 900; color: var(--muted); letter-spacing: 0.12em; margin-bottom: 8px; text-transform: uppercase; }
+  .burn-card .big {
+    color: var(--red);
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .burn-card .red-strip {
+    background: var(--red); color: #fff;
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin-top: 14px;
+  }
+  .burn-card .red-strip .l { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 4px; }
+  .burn-card .red-strip .v { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.01em; }
+
+  .winners-card h3 { font-size: 14px; font-weight: 900; margin-bottom: 14px; }
+  .winner-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13px;
+  }
+  .winner-row:last-of-type { border-bottom: none; }
+  .winner-row .who { font-weight: 700; }
+  .winner-row .who .meta { font-size: 11px; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+  .winner-row .amt { color: var(--red); font-weight: 800; font-family: "Times New Roman", Georgia, serif; }
+  .winners-card .footer-link { display: block; text-align: center; margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .winners-card .footer-link:hover { color: var(--red); }
+
+  /* HOW TO PLAY */
+  .how { padding: 60px 0 40px; }
+  .how h2 { text-align: center; font-family: "Times New Roman", Georgia, serif; font-size: clamp(28px, 4vw, 38px); font-weight: 700; margin-bottom: 26px; }
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .how-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .how-card h3 { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
+  .how-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 10px; }
+  .how-card p:last-child { margin-bottom: 0; }
+
+  /* VERIFY */
+  .verify { padding: 40px 0 60px; text-align: center; }
+  .verify .badge {
+    display: inline-block;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+    color: var(--muted);
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .verify h2 { font-family: "Times New Roman", Georgia, serif; font-size: clamp(28px, 4vw, 38px); font-weight: 700; margin-bottom: 12px; }
+  .verify > p { color: var(--ink-soft); font-size: 14px; max-width: 640px; margin: 0 auto 30px; line-height: 1.55; }
+
+  .verify-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 760px;
+    margin: 0 auto 30px;
+    text-align: left;
+  }
+  .verify-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .verify-card .head { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 8px; text-transform: uppercase; }
+  .verify-card .head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .verify-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+  .verify-card p { font-size: 12px; color: var(--ink-soft); line-height: 1.55; font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; word-break: break-all; }
+
+  .faq {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .faq .q {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .faq .q .check {
+    color: var(--green); font-weight: 900;
+    margin-top: 1px;
+  }
+  .faq .q .t {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* WHY THIS IS FAIR */
+  .fair { padding: 50px 0 60px; text-align: center; }
+  .fair h2 { font-family: "Times New Roman", Georgia, serif; font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-bottom: 22px; }
+  .fair .pair { max-width: 760px; margin: 0 auto 24px; text-align: left; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fair .pair .col h4 { font-size: 13px; font-weight: 900; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .fair .pair .col p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .fair .verify-btn {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 10px 22px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.05em;
+    border-radius: 24px;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: inline-block;
+  }
+  .fair .verify-btn:hover { background: var(--ink); color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: #ccc;
+    padding: 50px 0 30px;
+    margin-top: 40px;
+  }
+  footer .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+  }
+  footer .brand-col { display: flex; flex-direction: column; gap: 8px; }
+  footer .brand-col .b { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; color: #fff; }
+  footer .brand-col .b img { width: 28px; height: 28px; border-radius: 50%; }
+  footer .brand-col p { font-size: 12px; color: #999; line-height: 1.55; max-width: 320px; }
+  footer h5 { font-size: 11px; font-weight: 900; color: #fff; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  footer ul a { font-size: 13px; color: #ccc; }
+  footer ul a:hover { color: #fff; }
+  footer .bot {
+    border-top: 1px solid #333;
+    margin-top: 36px;
+    padding-top: 18px;
+    font-size: 11px;
+    color: #777;
+    text-align: center;
+  }
+
+  @media (max-width: 880px) {
+    nav.top .links { display: none; }
+    .three-cols { grid-template-columns: 1fr; gap: 30px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .verify-grid { grid-template-columns: 1fr; }
+    .fair .pair { grid-template-columns: 1fr; }
+    footer .grid { grid-template-columns: 1fr 1fr; }
+    .ball { width: 220px; height: 220px; }
+    .ball .prize { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top">
+  <div class="inner">
+    <div class="brand">
+      <img src="logo.png" alt="$BALL Pumpball" />
+      <span>$BALL <span class="tag">/ pumpball</span></span>
+    </div>
+    <div class="links">
+      <a href="#how-to-play">How to play</a>
+      <a href="#winners">Last 5 Winners</a>
+      <a href="#verify">Verify Draw</a>
+      <a href="#fair">Why fair</a>
+    </div>
+    <a class="cta" href="https://pump.fun/" target="_blank" rel="noopener">Buy $BALL</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="crumbs">
+      <span>About</span>
+      <span>Stats</span>
+      <span>Token</span>
+      <span>Community</span>
+    </div>
+    <h1 class="serif">One pot a day. <span class="red">One winner.</span></h1>
+    <div class="sub-h1">Every midnight.</div>
+
+    <div class="ball-wrap">
+      <div class="ball">
+        <div class="prize">$5</div>
+        <div class="unit">to play</div>
+        <div class="label">CURRENT POT</div>
+      </div>
+    </div>
+
+    <div class="countdown" id="countdown">21<span class="colon">:</span>58<span class="colon">:</span>27</div>
+
+    <div class="actions">
+      <a class="btn-primary" href="https://pump.fun/" target="_blank" rel="noopener">Get $BALL</a>
+      <a class="btn-ghost" href="#how-to-play">How it Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- THREE COLUMNS -->
+<section>
+  <div class="container">
+    <div class="three-cols">
+      <div>
+        <h3>Hold $BALL</h3>
+        <p>Every $BALL holder is auto-entered into the daily draw. No tickets, no forms. The bag is the ticket.</p>
+      </div>
+      <div>
+        <h3>More tokens, more entries</h3>
+        <p>Your weighted entries scale linearly with your $BALL balance at snapshot. Bigger bag = better odds.</p>
+      </div>
+      <div>
+        <h3>Drawn at midnight ET</h3>
+        <p>A verifiably-random on-chain draw fires at 00:00 ET, every single day. The pot pays out the second the block lands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BURN + WINNERS -->
+<section class="stats-block">
+  <div class="container">
+    <h2>The Burn</h2>
+    <div class="stats-grid">
+      <!-- Burn Card -->
+      <div class="card burn-card">
+        <div class="label">$BALL Burned This Cycle</div>
+        <div class="big" id="burnNum">1,998</div>
+        <div class="red-strip">
+          <div class="l">Total Burned Volume</div>
+          <div class="v" id="totalBurn">19,980,433.55 $BALL</div>
+        </div>
+      </div>
+      <!-- Winners Card -->
+      <div class="card winners-card" id="winners">
+        <h3>Last 5 Winners</h3>
+        <div class="winner-row">
+          <div class="who">8nY7…Q3xK<span class="meta">Cycle #112 · 4h ago</span></div>
+          <div class="amt">14.82 SOL</div>
+        </div>
+        <div class="winner-row">
+          <div class="who">2zP…F19s<span class="meta">Cycle #111 · 1d ago</span></div>
+          <div class="amt">11.55 SOL</div>
+        </div>
+        <div class="winner-row">
+          <div class="who">DnK…7bX2<span class="meta">Cycle #110 · 2d ago</span></div>
+          <div class="amt">9.41 SOL</div>
+        </div>
+        <div class="winner-row">
+          <div class="who">7Mq…Aa1z<span class="meta">Cycle #109 · 3d ago</span></div>
+          <div class="amt">16.07 SOL</div>
+        </div>
+        <div class="winner-row">
+          <div class="who">Vc4…99Yp<span class="meta">Cycle #108 · 4d ago</span></div>
+          <div class="amt">8.20 SOL</div>
+        </div>
+        <a class="footer-link" href="#">View All Winners →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO PLAY -->
+<section class="how" id="how-to-play">
+  <div class="container">
+    <h2>How to play</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>1. Get $BALL</h3>
+        <p>Buy $BALL on pump.fun and hold it in any Solana wallet. No KYC, no whitelist, no ticket purchase needed.</p>
+      </div>
+      <div class="how-card">
+        <h3>2. Wait for midnight ET</h3>
+        <p>At 00:00 ET, the contract snapshots every wallet holding $BALL and weights entries by balance.</p>
+      </div>
+      <div class="how-card">
+        <h3>3. Get paid automatically</h3>
+        <p>The winning wallet is paid in SOL on-chain the same block. No claim, no signature, no waiting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY -->
+<section class="verify" id="verify">
+  <div class="container">
+    <div class="badge">★ TRANSPARENT ★</div>
+    <h2>Verify Every Draw</h2>
+    <p>Every draw is verifiable on-chain. The RNG seed, the snapshot block, the winner's wallet, and the payout transaction are all public — anyone can audit any cycle in under a minute.</p>
+
+    <div class="verify-grid">
+      <div class="verify-card">
+        <div class="head"><span class="dot"></span> SNAPSHOT BLOCK</div>
+        <h4>Block #321,884,103</h4>
+        <p>5b…23 · 2026-06-06 00:00:00 ET</p>
+      </div>
+      <div class="verify-card">
+        <div class="head"><span class="dot"></span> RNG SEED</div>
+        <h4>Switchboard VRF</h4>
+        <p>0x84a1b3f9c7d2e5d6f1a8b6c0e2d4f9a3c5</p>
+      </div>
+      <div class="verify-card">
+        <div class="head"><span class="dot"></span> WINNING WALLET</div>
+        <h4>8nY7…Q3xK</h4>
+        <p>weighted entries: 4,219 of 1,201,438</p>
+      </div>
+      <div class="verify-card">
+        <div class="head"><span class="dot"></span> PAYOUT TX</div>
+        <h4>14.82 SOL</h4>
+        <p>4kJ7n9P…Q2xR · verified ✓</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="q"><span class="check">✓</span><span class="t">Holding more $BALL increases your odds, but never makes you the guaranteed winner. The weighting is purely probabilistic.</span></div>
+      <div class="q"><span class="check">✓</span><span class="t">Transferring $BALL after the snapshot does not change your entries for that cycle.</span></div>
+      <div class="q"><span class="check">✓</span><span class="t">CEX and LP wallets are excluded from the draw — pot stays with real holders.</span></div>
+      <div class="q"><span class="check">✓</span><span class="t">A small % of every buy is burned. The pot grows as the supply shrinks.</span></div>
+      <div class="q"><span class="check">✓</span><span class="t">If the contract receives no buys for a full cycle, the pot rolls over to the next midnight.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY FAIR -->
+<section class="fair" id="fair">
+  <div class="container">
+    <h2>Why this is fair</h2>
+    <div class="pair">
+      <div class="col">
+        <h4>Snapshots are sealed</h4>
+        <p>The wallet snapshot is taken at the exact midnight block. After that, nobody — including the team — can change entries for that cycle.</p>
+      </div>
+      <div class="col">
+        <h4>Randomness is external</h4>
+        <p>We use Switchboard VRF for the winning index, so the result is provably random and cannot be predicted or front-run.</p>
+      </div>
+    </div>
+    <a class="verify-btn" href="#verify">Browse verification archive →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container grid">
+    <div class="brand-col">
+      <div class="b"><img src="logo.png" alt="" /> $BALL · Pumpball</div>
+      <p>One pot a day. One winner. Every midnight. A daily on-chain lottery for $BALL holders, settled in SOL.</p>
+    </div>
+    <div>
+      <h5>Pumpball</h5>
+      <ul>
+        <li><a href="#how-to-play">How to play</a></li>
+        <li><a href="#verify">Verify draw</a></li>
+        <li><a href="#winners">Winners</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Results &amp; Winners</h5>
+      <ul>
+        <li><a href="#winners">Last 5 winners</a></li>
+        <li><a href="#">Full archive</a></li>
+        <li><a href="#">Burn history</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="https://pump.fun/" target="_blank" rel="noopener">pump.fun</a></li>
+        <li><a href="#" target="_blank" rel="noopener">X / Twitter</a></li>
+        <li><a href="#">Contract</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container bot">© 2026 $BALL · Pumpball. On-chain on Solana.</div>
+</footer>
+
+<script>
+  // Countdown to next midnight ET.
+  (function() {
+    const el = document.getElementById('countdown');
+    if (!el) return;
+    function nextMidnightET() {
+      // ET = UTC-4 (EDT) most of the year — for stub purposes assume EDT (-4).
+      const now = new Date();
+      const etNow = new Date(now.getTime() + (now.getTimezoneOffset() - 240) * 60000);
+      const tgt = new Date(etNow);
+      tgt.setHours(24, 0, 0, 0); // next midnight in ET-space
+      return tgt.getTime() - etNow.getTime();
+    }
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      let ms = nextMidnightET();
+      if (ms < 0) ms += 86400000;
+      const h = Math.floor(ms / 3600000);
+      const m = Math.floor((ms % 3600000) / 60000);
+      const s = Math.floor((ms % 60000) / 1000);
+      el.innerHTML = `${pad(h)}<span class="colon">:</span>${pad(m)}<span class="colon">:</span>${pad(s)}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+
+</body>
+</html>
